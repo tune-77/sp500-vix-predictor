@@ -34,3 +34,16 @@ GitHub Actions の job で同じ名前の Secrets を渡すと、予測完了時
 
 - `.github/workflows/daily_predict.yml`: 毎日 **日本時間 9:00**（UTC 0:00）に実行
 - 実行後に `forecast_results.csv` を自動 commit & push
+
+## 毎朝の予想と答え合わせ（daily/journal.py）
+
+予想を当てることより、予想と結果を毎日記録して外れ方から学ぶための仕組み。標準ライブラリだけで動く。
+
+```bash
+python3 -m daily.journal score    # 前日までの予想を答え合わせ
+python3 -m daily.journal context  # 成績・直近の外れ・教訓
+python3 -m daily.journal save < prediction.json
+python3 -m daily.journal stats
+```
+
+記録は data/（git 管理外）。毎朝のClaudeタスクの指示文は docs/daily_task.md。
